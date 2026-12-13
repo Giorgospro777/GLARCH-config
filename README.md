@@ -32,6 +32,6 @@ sudo pacman -S chezmoi
 Apply configurations:
 
 ```bash
-chezmoi init https://github.com/giorgospro/dotfiles.git
+chezmoi init https://github.com/Giorgospro777/GLARCH-config.git
 chezmoi apply
 ```
