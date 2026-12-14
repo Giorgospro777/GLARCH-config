@@ -1,7 +1,6 @@
 
 -- ==========================================
 -- HYPRLAND CONFIG - ARCH LINUX
--- CATPPUCCIN MOCHA
 -- ==========================================
 
 ------------------
@@ -100,7 +99,7 @@ hl.config({
         sensitivity = 0,
 
         touchpad = {
-            natural_scroll = false,
+            natural_scroll = true,
         },
     },
 
@@ -212,7 +211,7 @@ hl.bind("SUPER + V",
 hl.bind("SUPER + A",
     hl.dsp.exec_cmd("/home/giorgospro/.local/bin/burp"))
 
---discord
+--Discord
 hl.bind("SUPER + D",
 	hl.dsp.exec_cmd("discord"))
 
@@ -230,7 +229,7 @@ hl.bind("SUPER + E",
 
 -- SUPER + SHIFT + X: kill focused window
 hl.bind("SUPER + SHIFT + X",
-    hl.dsp.window.close())
+    hl.dsp.exec_cmd('hyprctl kill'))
 
 -- Close window
 hl.bind("SUPER + C",
@@ -242,10 +241,6 @@ hl.bind("ALT + F4",
 hl.bind("ALT + F1",
     hl.dsp.exec_cmd("systemctl poweroff"))
 
--- Exit Hyprland
-hl.bind("SUPER + M",
-    hl.dsp.exec_cmd("hyprctl dispatch exit"))
-
 -- Floating toggle
 hl.bind("SUPER + R",
     hl.dsp.window.float({action = "toggle"}))
@@ -254,16 +249,29 @@ hl.bind("SUPER + R",
 hl.bind("SUPER + J",
     hl.dsp.layout("togglesplit"))
 
-
--- Alt + Tab
-hl.bind("ALT + TAB",
-    hl.dsp.exec_cmd(
-        "hyprctl dispatch cyclenext && hyprctl dispatch bringactivetotop"
-    ))
-
 --Lock Screen
 hl.bind("SUPER + L",
    hl.dsp.exec_cmd("hyprlock"))
+
+--Flameshot
+hl.bind("SUPER + SHIFT + S",
+   hl.dsp.exec_cmd("flameshot gui"))
+
+------------------
+-- SWAP WINDOWS
+------------------
+
+hl.bind("SUPER + SHIFT + RIGHT",
+    hl.dsp.window.swap({direction = "right"}))
+
+hl.bind("SUPER + SHIFT + LEFT",
+    hl.dsp.window.swap({direction = "left"}))
+
+hl.bind("SUPER + SHIFT + UP",
+    hl.dsp.window.swap({direction = "up"}))
+
+hl.bind("SUPER + SHIFT + DOWN",
+    hl.dsp.window.swap({direction = "down"}))
 
 ------------------
 -- WINDOW FOCUS
@@ -296,10 +304,10 @@ for i = 1, 10 do
 end
 
 -- Special workspace
-hl.bind("SUPER + S",
+hl.bind("SUPER + Q",
     hl.dsp.workspace.toggle_special("magic"))
 
-hl.bind("SUPER + SHIFT + S",
+hl.bind("SUPER + SHIFT + Q",
     hl.dsp.window.move({workspace = "special:magic"}))
 
 -- Workspace scrolling
