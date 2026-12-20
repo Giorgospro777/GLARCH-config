@@ -1,0 +1,145 @@
+# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
+# Initialization code that may require console input (password prompts, [y/n]
+# confirmations, etc.) must go above this block; everything else may go below.
+#if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+#  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+#fi
+
+eval "$(zoxide init zsh)"
+
+bindkey '^H' backward-kill-word
+bindkey '^[[3;5~' kill-word
+bindkey "^[[1;5C" forward-word
+bindkey "^[[1;5D" backward-word
+bindkey "^[[3~"  delete-char
+bindkey '^A' beginning-of-line
+bindkey '^E' end-of-line
+bindkey "^[[1;6D" select-word
+
+select-word-left() {
+  if (( ! REGION_ACTIVE )); then
+    zle set-mark-command
+  fi
+  zle backward-word
+}
+
+select-word-right() {
+  if (( ! REGION_ACTIVE )); then
+    zle set-mark-command
+  fi
+  zle forward-word
+}
+
+zle -N select-word-left
+zle -N select-word-right
+
+bindkey '^[[1;6D' select-word-left
+bindkey '^[[1;6C' select-word-right
+
+select-char-left() {
+  if (( ! REGION_ACTIVE )); then
+    zle set-mark-command
+  fi
+  zle backward-char
+}
+
+select-char-right() {
+  if (( ! REGION_ACTIVE )); then
+    zle set-mark-command
+  fi
+  zle forward-char
+}
+
+zle -N select-char-left
+zle -N select-char-right
+
+bindkey '^[[1;2D' select-char-left
+bindkey '^[[1;2C' select-char-right
+
+backspace-selection() {
+  if (( REGION_ACTIVE )); then
+    zle kill-region
+  else
+    zle backward-delete-char
+  fi
+}
+
+zle -N backspace-selection
+bindkey '^?' backspace-selection
+
+clear-command-line() {
+  BUFFER=""
+  CURSOR=0
+  zle reset-prompt
+}
+
+zle -N clear-command-line
+bindkey '^[[3;6~' clear-command-line
+
+mkcd() {
+  mkdir -p "$1" && cd "$1"
+}
+mvl() {
+        mv ~/Downloads/"$(ls -1t ~/Downloads | head -n 1)" .
+}
+docker_sage(){
+	docker run -p 127.0.0.1:8888:8888 -it hyperreality/cryptohack:latest
+}
+run() {
+    filename="${1%.*}"
+    g++ -std=c++17 "$1" -o "$filename"
+    if [ $? -ne 0 ]; then
+        print -P "%F{red}Compilation failed.%f"
+        return 1
+    fi
+    echo ""
+    print -P "%F{cyan}Input:%f"
+    ./"$filename" > out.txt
+    print -P "\n%F{green}Output:%f"
+    cat out.txt
+    echo ""
+}
+autoload -Uz compinit && compinit
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
+HISTFILE=~/.zsh_history
+HISTSIZE=10000
+SAVEHIST=10000
+setopt appendhistory
+source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.plugin.zsh
+source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.plugin.zsh
+source /usr/share/zsh/plugins/powerlevel10k/powerlevel10k.zsh-theme
+
+# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
+[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+alias p=python
+alias c=code
+alias r=run
+alias ls=lsd
+alias cd=z
+
+
+function cd() {
+  if [[ -z "$1" ]]; then
+    builtin cd
+  elif [[ -d "$1" ]]; then
+    builtin cd "$1"
+  else
+    target_dir=$(find . -maxdepth 10 -type d -iname "$1" | head -n 1)
+    
+    if [[ -z "$target_dir" ]]; then
+      target_dir=$(find ~ -type d -iname "*$1*" | head -n 1)
+    fi
+
+    if [[ -n "$target_dir" ]]; then
+      builtin cd "$target_dir"
+    else
+      echo "Directory matching '$1' not found."
+    fi
+  fi
+}
+
+fastfetch
+figlet -f slant "Hello Giorgospro" | lolcat
+source /usr/share/fzf/key-bindings.zsh
+bindkey '^F' fzf-history-widget
+export PATH="$HOME/.local/bin:$PATH"

@@ -1,3 +1,6 @@
+# >>> lig pre >>>
+eval "$("/home/giorgospro/.local/bin/lig" init zsh pre)"
+# <<< lig pre <<<
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
 # Initialization code that may require console input (password prompts, [y/n]
 # confirmations, etc.) must go above this block; everything else may go below.
@@ -115,6 +118,8 @@ alias p=python
 alias c=code
 alias r=run
 alias ls=lsd
+alias cd=z
+
 
 function cd() {
   if [[ -z "$1" ]]; then
@@ -141,3 +146,6 @@ figlet -f slant "Hello Giorgospro" | lolcat
 source /usr/share/fzf/key-bindings.zsh
 bindkey '^F' fzf-history-widget
 export PATH="$HOME/.local/bin:$PATH"
+# >>> lig post >>>
+eval "$("/home/giorgospro/.local/bin/lig" init zsh post)"
+# <<< lig post <<<

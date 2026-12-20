@@ -38,6 +38,9 @@ hl.on("hyprland.start", function()
     hl.exec_cmd(
         "wl-paste --type text --watch cliphist store"
     )
+
+    --Hypershell
+    hl.exec_cmd("setsid hyprshell run >/tmp/hyprshell.log 2>&1 < /dev/null &")
 end)
 
 ------------------
@@ -253,10 +256,6 @@ hl.bind("SUPER + J",
 hl.bind("SUPER + L",
    hl.dsp.exec_cmd("hyprlock"))
 
---Flameshot
-hl.bind("SUPER + SHIFT + S",
-   hl.dsp.exec_cmd("flameshot gui"))
-
 ------------------
 -- SWAP WINDOWS
 ------------------
@@ -333,8 +332,9 @@ hl.bind("SUPER + mouse:273",
 -- SCREENSHOT
 ------------------
 
-hl.bind("PRINT",
-    hl.dsp.exec_cmd('grim -g "$(slurp)" - | wl-copy'))
+--Flameshot
+hl.bind("SUPER + SHIFT + S",
+   hl.dsp.exec_cmd("flameshot gui"))
 
 ------------------
 -- VOLUME
